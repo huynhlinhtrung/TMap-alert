@@ -268,7 +268,7 @@ final class AlertService: NSObject {
         do {
             try hapticEngine?.start()
             let pattern = try CHHapticPattern(events: events, parameters: [])
-            let player = try hapticEngine?.makePlayer(withPattern: pattern)
+            let player = try hapticEngine?.makePlayer(with: pattern)
             try player?.start(atTime: 0)
         } catch {
             // Fallback to system vibration if CoreHaptics cannot fire (e.g., locked screen)
