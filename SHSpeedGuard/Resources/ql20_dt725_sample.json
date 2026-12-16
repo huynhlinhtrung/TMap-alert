@@ -1,0 +1,173 @@
+{
+  "version": 1,
+  "routeName": "QL20 & DT725 (Đồng Nai → Đà Lạt) - Bộ dữ liệu khởi điểm",
+  "updatedAt": "2026-12-16",
+  "disclaimer": "Tọa độ tham khảo các cụm khu dân cư và điểm hay kiểm tra tốc độ. Hãy luôn tuân thủ biển báo thực tế trên đường và dùng nút Ghim nhanh để tinh chỉnh chuẩn từng mét.",
+  "zones": [
+    {
+      "id": "ql20-dau-giay",
+      "name": "KDC Ngã tư Dầu Giây",
+      "route": "QL20",
+      "latitude": 10.9465,
+      "longitude": 107.1365,
+      "radiusMeters": 1400,
+      "speedLimit": 50,
+      "kind": "residential",
+      "note": "Khu vực ngã tư Dầu Giây rẽ vào QL20, mật độ xe cao, hay có chốt."
+    },
+    {
+      "id": "ql20-gia-kiem",
+      "name": "KDC Gia Tân - Gia Kiệm",
+      "route": "QL20",
+      "latitude": 11.0115,
+      "longitude": 107.1755,
+      "radiusMeters": 2200,
+      "speedLimit": 50,
+      "kind": "residential",
+      "note": "Đoạn khu dân cư kéo dài, thường xuyên có biển KDC và kiểm tra tốc độ."
+    },
+    {
+      "id": "ql20-tuc-trung",
+      "name": "KDC Phú Túc - Túc Trưng",
+      "route": "QL20",
+      "latitude": 11.1230,
+      "longitude": 107.2290,
+      "radiusMeters": 1500,
+      "speedLimit": 50,
+      "kind": "residential",
+      "note": "Đường 2 chiều không dải phân cách, giữ đều dưới 50 km/h."
+    },
+    {
+      "id": "ql20-la-nga",
+      "name": "KDC Cầu La Ngà",
+      "route": "QL20",
+      "latitude": 11.1680,
+      "longitude": 107.2455,
+      "radiusMeters": 1100,
+      "speedLimit": 50,
+      "kind": "checkpoint",
+      "note": "Khu vực cầu La Ngà & khu dân cư hai đầu cầu, hay có chốt bắn tốc độ."
+    },
+    {
+      "id": "ql20-dinh-quan",
+      "name": "KDC Thị trấn Định Quán",
+      "route": "QL20",
+      "latitude": 11.2015,
+      "longitude": 107.3505,
+      "radiusMeters": 2200,
+      "speedLimit": 50,
+      "kind": "checkpoint",
+      "note": "Trọng điểm KDC Định Quán (Đá Ba Chồng), chốt rất thường xuyên."
+    },
+    {
+      "id": "ql20-phu-loi",
+      "name": "KDC Phú Lợi - Phú Lâm",
+      "route": "QL20",
+      "latitude": 11.2580,
+      "longitude": 107.4190,
+      "radiusMeters": 1600,
+      "speedLimit": 50,
+      "kind": "residential",
+      "note": "Đoạn nối Định Quán sang Tân Phú, biển KDC san sát."
+    },
+    {
+      "id": "ql20-tan-phu",
+      "name": "KDC Thị trấn Tân Phú",
+      "route": "QL20",
+      "latitude": 11.2785,
+      "longitude": 107.4410,
+      "radiusMeters": 2000,
+      "speedLimit": 50,
+      "kind": "checkpoint",
+      "note": "Trung tâm Tân Phú, chú ý biển khu dân cư và vạch liền."
+    },
+    {
+      "id": "ql20-madagui",
+      "name": "KDC Thị trấn Mađaguôi",
+      "route": "QL20",
+      "latitude": 11.3910,
+      "longitude": 107.5615,
+      "radiusMeters": 1500,
+      "speedLimit": 50,
+      "kind": "residential",
+      "note": "Cửa ngõ Lâm Đồng (Đạ Huoai), giữ tốc độ ổn định trước khi lên đèo."
+    },
+    {
+      "id": "ql20-deo-bao-loc",
+      "name": "Đèo Bảo Lộc (Cua gắt)",
+      "route": "QL20",
+      "latitude": 11.4600,
+      "longitude": 107.7210,
+      "radiusMeters": 2500,
+      "speedLimit": 50,
+      "kind": "passWarning",
+      "note": "Đèo dốc quanh co, nhiều đoạn cấm vượt và giới hạn 40-50 km/h."
+    },
+    {
+      "id": "ql20-bao-loc",
+      "name": "KDC TP. Bảo Lộc",
+      "route": "QL20",
+      "latitude": 11.5480,
+      "longitude": 107.8077,
+      "radiusMeters": 3000,
+      "speedLimit": 50,
+      "kind": "residential",
+      "note": "Nội ô TP. Bảo Lộc."
+    },
+    {
+      "id": "ql20-di-linh",
+      "name": "KDC Thị trấn Di Linh",
+      "route": "QL20",
+      "latitude": 11.5840,
+      "longitude": 108.0750,
+      "radiusMeters": 2000,
+      "speedLimit": 50,
+      "kind": "checkpoint",
+      "note": "KDC Di Linh, hay có kiểm tra tốc độ đoạn đầu và cuối thị trấn."
+    },
+    {
+      "id": "ql20-duc-trong",
+      "name": "KDC Liên Nghĩa - Đức Trọng",
+      "route": "QL20",
+      "latitude": 11.7375,
+      "longitude": 108.3740,
+      "radiusMeters": 2400,
+      "speedLimit": 50,
+      "kind": "checkpoint",
+      "note": "Khu vực ngã ba Finom - Liên Nghĩa, chú ý biển KDC."
+    },
+    {
+      "id": "dt725-loc-thang",
+      "name": "ĐT725 - KDC Lộc Thắng (Bảo Lâm)",
+      "route": "DT725",
+      "latitude": 11.6130,
+      "longitude": 107.8490,
+      "radiusMeters": 1400,
+      "speedLimit": 50,
+      "kind": "residential",
+      "note": "Đầu tuyến ĐT725 rẽ từ Bảo Lộc đi Lâm Hà."
+    },
+    {
+      "id": "dt725-deo-con-o",
+      "name": "ĐT725 - Đèo Con Ó / Tân Thanh",
+      "route": "DT725",
+      "latitude": 11.7200,
+      "longitude": 108.1100,
+      "radiusMeters": 1800,
+      "speedLimit": 50,
+      "kind": "passWarning",
+      "note": "Nhiều khúc cua tay áo, thường yếu sóng 4G."
+    },
+    {
+      "id": "dt725-nam-ban",
+      "name": "ĐT725 - KDC Nam Ban / Tà Nung",
+      "route": "DT725",
+      "latitude": 11.8250,
+      "longitude": 108.3320,
+      "radiusMeters": 1600,
+      "speedLimit": 50,
+      "kind": "residential",
+      "note": "Khu dân cư Nam Ban trước khi lên đèo Tà Nung vào Đà Lạt."
+    }
+  ]
+}

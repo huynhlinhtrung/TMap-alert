@@ -1,0 +1,59 @@
+name: Build iOS Unsigned IPA
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-ios:
+    runs-on: macos-15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Run Unit Tests (iOS Simulator)
+        run: |
+          SIM_ID=$(xcrun simctl list devices available | grep -m 1 "iPhone 15" | sed -E 's/.*\(([A-F0-9-]+)\).*/\1/')
+          if [ -z "$SIM_ID" ]; then
+            SIM_ID=$(xcrun simctl list devices available | grep -m 1 "iPhone" | sed -E 's/.*\(([A-F0-9-]+)\).*/\1/')
+          fi
+          echo "Using Simulator ID: $SIM_ID"
+          xcodebuild test \
+            -project SHSpeedGuard.xcodeproj \
+            -scheme SHSpeedGuard \
+            -destination "id=$SIM_ID" \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Build Unsigned Release App (iphoneos)
+        run: |
+          xcodebuild build \
+            -project SHSpeedGuard.xcodeproj \
+            -scheme SHSpeedGuard \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY=""
+
+      - name: Package Unsigned IPA
+        run: |
+          mkdir -p Payload
+          cp -r build/Build/Products/Release-iphoneos/SHSpeedGuard.app Payload/
+          zip -r SHSpeedGuard-unsigned.ipa Payload
+          rm -rf Payload
+
+      - name: Upload IPA Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SHSpeedGuard-iOS-IPA
+          path: SHSpeedGuard-unsigned.ipa
+          retention-days: 30
