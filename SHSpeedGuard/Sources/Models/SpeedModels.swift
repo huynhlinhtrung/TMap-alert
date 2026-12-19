@@ -142,7 +142,7 @@ struct AppSettings: Codable, Equatable {
     var hysteresisDropKmh: Double = 2.5
     var sustainSeconds: Double = 0.2
     var preAlertMeters: Double = 300.0
-    var speedCalibrationPercent: Double = 0.0
+    var speedCalibrationPercent: Double = 5.0
     var enableAccelLead: Bool = true
     var profile: RidingProfile = .duoPocket
     var enableVoiceTTS: Bool = true
@@ -151,7 +151,7 @@ struct AppSettings: Codable, Equatable {
     var enableHeadsetRemoteControl: Bool = false
     var autoEnterPocketModeOnStart: Bool = false
 
-    private static let storageKey = "sh_speed_guard_settings_v2"
+    private static let storageKey = "sh_speed_guard_settings_v3"
 
     static func load() -> AppSettings {
         guard let data = UserDefaults.standard.data(forKey: storageKey),

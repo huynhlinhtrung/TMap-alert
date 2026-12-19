@@ -41,7 +41,11 @@ struct RidingDashboardView: View {
                         .lineLimit(1)
 
                     if controller.settings.speedCalibrationPercent > 0 {
-                        Text("km/h (+\(Int(controller.settings.speedCalibrationPercent))% đồng hồ xe • GPS thật: \(Int(controller.rawGpsSpeedKmh.rounded())))")
+                        Text(String(
+                            format: "km/h (+%.1f%% đồng hồ xe • GPS thật: %d)",
+                            controller.settings.speedCalibrationPercent,
+                            Int(controller.rawGpsSpeedKmh.rounded())
+                        ))
                             .font(.caption.weight(.semibold))
                             .foregroundStyle(.secondary)
                     } else {

@@ -171,12 +171,44 @@ final class SpeedEngineTests: XCTestCase {
             criticalOffsetKmh: 4.0,
             hysteresisDropKmh: 2.5,
             sustainSeconds: 0.2,
-            calibrationPercent: 8.0,
+            calibrationPercent: 5.0,
             enableAccelLead: false
         )
         XCTAssertEqual(res.rawGpsKmh, 50.0, accuracy: 0.1)
-        XCTAssertEqual(res.smoothedKmh, 54.0, accuracy: 0.1)
-        XCTAssertEqual(res.alertLevel, .critical)
+        XCTAssertEqual(res.smoothedKmh, 52.5, accuracy: 0.1)
+        XCTAssertEqual(res.alertLevel, .warning)
+    }
+
+    func testDecelerationLeadDropsCleanly() {
+        let filter = SpeedFilter()
+        let t0 = Date(timeIntervalSince1970: 1_000_000)
+        _ = filter.process(
+            rawSpeedMps: 60.0 / 3.6,
+            horizontalAccuracy: 5.0,
+            timestamp: t0,
+            limit: .km50,
+            toleranceKmh: 0.0,
+            criticalOffsetKmh: 4.0,
+            hysteresisDropKmh: 2.5,
+            sustainSeconds: 0.2,
+            calibrationPercent: 5.0,
+            enableAccelLead: true
+        )
+        let res = filter.process(
+            rawSpeedMps: 48.0 / 3.6,
+            horizontalAccuracy: 5.0,
+            timestamp: t0.addingTimeInterval(1.0),
+            limit: .km50,
+            toleranceKmh: 0.0,
+            criticalOffsetKmh: 4.0,
+            hysteresisDropKmh: 2.5,
+            sustainSeconds: 0.2,
+            calibrationPercent: 5.0,
+            enableAccelLead: true
+        )
+        XCTAssertEqual(res.rawGpsKmh, 48.0, accuracy: 0.1)
+        XCTAssertLessThan(res.smoothedKmh, 48.0)
+        XCTAssertEqual(res.alertLevel, .safe)
     }
 
     func testPoorGPSAccuracyIsRejectedSafely() {

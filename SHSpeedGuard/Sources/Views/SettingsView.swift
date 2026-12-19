@@ -25,33 +25,41 @@ struct SettingsView: View {
                             Text("Bù khớp đồng hồ xe")
                             Spacer()
                             Text(controller.settings.speedCalibrationPercent == 0
-                                 ? "0% (Chuẩn GPS)"
-                                 : "+\(Int(controller.settings.speedCalibrationPercent))%")
+                                 ? "0% (GPS thật)"
+                                 : String(format: "+%.1f%%", controller.settings.speedCalibrationPercent))
                                 .fontWeight(.bold)
                                 .foregroundStyle(.green)
                         }
-                        Slider(value: $controller.settings.speedCalibrationPercent, in: 0...12, step: 1)
+                        Slider(value: $controller.settings.speedCalibrationPercent, in: 0...12, step: 0.5)
 
-                        HStack(spacing: 10) {
-                            Button("Chuẩn GPS/CSGT (0%)") {
+                        HStack(spacing: 8) {
+                            Button("0% GPS") {
                                 controller.settings.speedCalibrationPercent = 0
                             }
                             .buttonStyle(.bordered)
                             .font(.caption)
 
-                            Button("Khớp đồng hồ SH (+8%)") {
+                            Button("+5% Sát SH") {
+                                controller.settings.speedCalibrationPercent = 5
+                            }
+                            .buttonStyle(.borderedProminent)
+                            .tint(.green)
+                            .foregroundStyle(.black)
+                            .font(.caption.weight(.bold))
+
+                            Button("+8% Sớm") {
                                 controller.settings.speedCalibrationPercent = 8
                             }
                             .buttonStyle(.bordered)
                             .font(.caption)
                         }
 
-                        Text("Đồng hồ xe máy Honda thường báo cao hơn vận tốc thực tế (GPS/máy bắn tốc độ) khoảng 7–10%. Chọn 0% để chuẩn theo máy bắn tốc độ, hoặc +8% nếu muốn số trên app khớp đồng hồ SH và báo sớm hơn.")
+                        Text("Mặc định +5% để bám sát màn hình TFT của SH160i (sai số rất nhỏ khi chạy đều ga). Bạn có thể tinh chỉnh từng 0.5% cho khớp 1-1 với xe; dòng nhỏ dưới đồng hồ luôn hiện tốc độ GPS thật để đối chiếu.")
                             .font(.caption2)
                             .foregroundStyle(.secondary)
                     }
 
-                    Toggle("Bù trễ vệ tinh khi vặn ga nhanh", isOn: $controller.settings.enableAccelLead)
+                    Toggle("Bù trễ vệ tinh khi tăng/giảm ga", isOn: $controller.settings.enableAccelLead)
                 }
 
                 Section("Ngưỡng cảnh báo & Chống báo ảo") {

@@ -122,11 +122,13 @@ final class SpeedFilter {
                 baseKmh = rawKmh
             }
 
-            // Optional acceleration lead to compensate inherent ~0.8s GPS Doppler window lag
-            if enableAccelLead && dt >= 0.3 && dt <= 2.0 && delta > 1.5 && rawKmh >= 8.0 {
+            // Optional acceleration/deceleration lead to closely track scooter TFT without overshoot
+            if enableAccelLead && dt >= 0.3 && dt <= 2.0 && rawKmh >= 6.0 {
                 let accelKmhPerSec = delta / dt
-                if accelKmhPerSec >= 2.0 && accelKmhPerSec <= 25.0 {
-                    leadKmh = min(accelKmhPerSec * 0.5, 6.0)
+                if delta > 1.5 && accelKmhPerSec >= 2.0 && accelKmhPerSec <= 25.0 {
+                    leadKmh = min(accelKmhPerSec * 0.4, 3.5)
+                } else if delta < -1.5 && accelKmhPerSec <= -2.0 && accelKmhPerSec >= -30.0 {
+                    leadKmh = max(accelKmhPerSec * 0.35, -3.5)
                 }
             }
         } else {
@@ -137,11 +139,11 @@ final class SpeedFilter {
         lastBaseKmh = clampedBaseKmh
         lastValidTimestamp = timestamp
 
-        // Apply optional calibration % (e.g. +8% to match Honda SH160i TFT speedometer) + accel lead
+        // Apply optional calibration % (e.g. +5% to match Honda SH160i TFT speedometer) + lead
         let calibrationFactor = 1.0 + (max(0.0, calibrationPercent) / 100.0)
         let effectiveKmh = clampedBaseKmh == 0.0
             ? 0.0
-            : (clampedBaseKmh + leadKmh) * calibrationFactor
+            : max(0.0, (clampedBaseKmh + leadKmh) * calibrationFactor)
         lastDisplayKmh = effectiveKmh
 
         let limitVal = Double(limit.rawValue)
