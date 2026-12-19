@@ -40,9 +40,15 @@ struct RidingDashboardView: View {
                         .minimumScaleFactor(0.6)
                         .lineLimit(1)
 
-                    Text("km/h")
-                        .font(.title3.weight(.semibold))
-                        .foregroundStyle(.secondary)
+                    if controller.settings.speedCalibrationPercent > 0 {
+                        Text("km/h (+\(Int(controller.settings.speedCalibrationPercent))% đồng hồ xe • GPS thật: \(Int(controller.rawGpsSpeedKmh.rounded())))")
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(.secondary)
+                    } else {
+                        Text("km/h (Chuẩn GPS / CSGT)")
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(.secondary)
+                    }
 
                     zoneInfoBanner
                         .padding(.top, 4)

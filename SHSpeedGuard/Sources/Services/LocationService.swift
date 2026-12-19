@@ -15,7 +15,8 @@ final class LocationService: NSObject, ObservableObject {
         super.init()
         manager.delegate = self
         manager.desiredAccuracy = kCLLocationAccuracyBestForNavigation
-        manager.activityType = .automotiveNavigation
+        // .otherNavigation avoids iOS automotive start-from-stop velocity snap lag on scooters
+        manager.activityType = .otherNavigation
         manager.distanceFilter = kCLDistanceFilterNone
         manager.pausesLocationUpdatesAutomatically = false
     }
@@ -69,6 +70,8 @@ extension LocationService: CLLocationManagerDelegate {
 
     func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
         guard let latest = locations.last else { return }
+        // Ignore stale cached fixes when starting a ride
+        guard abs(latest.timestamp.timeIntervalSinceNow) <= 3.0 else { return }
         DispatchQueue.main.async {
             self.lastLocation = latest
             self.onLocationUpdate?(latest)

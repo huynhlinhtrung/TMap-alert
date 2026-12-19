@@ -19,6 +19,41 @@ struct SettingsView: View {
                         .foregroundStyle(.secondary)
                 }
 
+                Section("Hiệu chỉnh tốc độ & Độ nhạy") {
+                    VStack(alignment: .leading, spacing: 6) {
+                        HStack {
+                            Text("Bù khớp đồng hồ xe")
+                            Spacer()
+                            Text(controller.settings.speedCalibrationPercent == 0
+                                 ? "0% (Chuẩn GPS)"
+                                 : "+\(Int(controller.settings.speedCalibrationPercent))%")
+                                .fontWeight(.bold)
+                                .foregroundStyle(.green)
+                        }
+                        Slider(value: $controller.settings.speedCalibrationPercent, in: 0...12, step: 1)
+
+                        HStack(spacing: 10) {
+                            Button("Chuẩn GPS/CSGT (0%)") {
+                                controller.settings.speedCalibrationPercent = 0
+                            }
+                            .buttonStyle(.bordered)
+                            .font(.caption)
+
+                            Button("Khớp đồng hồ SH (+8%)") {
+                                controller.settings.speedCalibrationPercent = 8
+                            }
+                            .buttonStyle(.bordered)
+                            .font(.caption)
+                        }
+
+                        Text("Đồng hồ xe máy Honda thường báo cao hơn vận tốc thực tế (GPS/máy bắn tốc độ) khoảng 7–10%. Chọn 0% để chuẩn theo máy bắn tốc độ, hoặc +8% nếu muốn số trên app khớp đồng hồ SH và báo sớm hơn.")
+                            .font(.caption2)
+                            .foregroundStyle(.secondary)
+                    }
+
+                    Toggle("Bù trễ vệ tinh khi vặn ga nhanh", isOn: $controller.settings.enableAccelLead)
+                }
+
                 Section("Ngưỡng cảnh báo & Chống báo ảo") {
                     Picker("Mặc định ngoài KDC", selection: $controller.settings.defaultOutsideLimit) {
                         ForEach(SpeedLimit.allCases) { limit in
@@ -27,9 +62,9 @@ struct SettingsView: View {
                     }
 
                     Stepper(
-                        "Dung sai mức 1: +\(Int(controller.settings.toleranceKmh)) km/h",
+                        "Dung sai mức 1: \(controller.settings.toleranceKmh >= 0 ? "+" : "")\(Int(controller.settings.toleranceKmh)) km/h",
                         value: $controller.settings.toleranceKmh,
-                        in: 0...5,
+                        in: -3...5,
                         step: 1
                     )
 

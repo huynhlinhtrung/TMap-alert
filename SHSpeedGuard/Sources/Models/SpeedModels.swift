@@ -137,11 +137,13 @@ struct RouteDataset: Codable {
 
 struct AppSettings: Codable, Equatable {
     var defaultOutsideLimit: SpeedLimit = .km60
-    var toleranceKmh: Double = 2.0
-    var criticalOffsetKmh: Double = 5.0
-    var hysteresisDropKmh: Double = 3.0
-    var sustainSeconds: Double = 1.5
+    var toleranceKmh: Double = 0.0
+    var criticalOffsetKmh: Double = 4.0
+    var hysteresisDropKmh: Double = 2.5
+    var sustainSeconds: Double = 0.2
     var preAlertMeters: Double = 300.0
+    var speedCalibrationPercent: Double = 0.0
+    var enableAccelLead: Bool = true
     var profile: RidingProfile = .duoPocket
     var enableVoiceTTS: Bool = true
     var enableBeepSound: Bool = true
@@ -149,7 +151,7 @@ struct AppSettings: Codable, Equatable {
     var enableHeadsetRemoteControl: Bool = false
     var autoEnterPocketModeOnStart: Bool = false
 
-    private static let storageKey = "sh_speed_guard_settings_v1"
+    private static let storageKey = "sh_speed_guard_settings_v2"
 
     static func load() -> AppSettings {
         guard let data = UserDefaults.standard.data(forKey: storageKey),

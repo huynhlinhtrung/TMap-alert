@@ -19,6 +19,7 @@ final class RideController: ObservableObject {
     @Published var isPocketModeActive: Bool = false
 
     @Published private(set) var currentSpeedKmh: Double = 0
+    @Published private(set) var rawGpsSpeedKmh: Double = 0
     @Published private(set) var isGPSSignalValid: Bool = true
     @Published private(set) var gpsAccuracyMeters: Double = -1
     @Published private(set) var activeLimit: SpeedLimit = .km60
@@ -89,6 +90,7 @@ final class RideController: ObservableObject {
         isRiding = false
         isPocketModeActive = false
         currentSpeedKmh = 0
+        rawGpsSpeedKmh = 0
         alertLevel = .safe
         activeZone = nil
         upcomingZone = nil
@@ -176,16 +178,21 @@ final class RideController: ObservableObject {
         // 2. Filter speed & evaluate Hysteresis
         let eval = speedFilter.process(
             rawSpeedMps: location.speed,
+            speedAccuracyMps: location.speedAccuracy,
             horizontalAccuracy: location.horizontalAccuracy,
+            location: location,
             timestamp: location.timestamp,
             limit: activeLimit,
             toleranceKmh: settings.toleranceKmh,
             criticalOffsetKmh: settings.criticalOffsetKmh,
             hysteresisDropKmh: settings.hysteresisDropKmh,
-            sustainSeconds: settings.sustainSeconds
+            sustainSeconds: settings.sustainSeconds,
+            calibrationPercent: settings.speedCalibrationPercent,
+            enableAccelLead: settings.enableAccelLead
         )
 
         isGPSSignalValid = eval.isSignalValid
+        rawGpsSpeedKmh = eval.rawGpsKmh
         currentSpeedKmh = eval.smoothedKmh
         alertLevel = eval.alertLevel
 
